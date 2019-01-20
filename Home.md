@@ -10,8 +10,8 @@
 
 <habracut/>
 
-<h1>Этап первый: сохранение картинки на диск</h1>
-Я не хочу заморачиваться с оконными менеджерами, обработкой мыши/клавиатуры и тому подобным. Результатом работы нашей программы будет простая картинка, сохранённая на диск. Итак, первое, что нам нужно уметь, это сохранить картинку на диск. <a href="https://github.com/ssloy/tinyraytracer/tree/bd36c9857305b3cbd06f5b768bb48a92df9ae68b">Вот здесь</a> лежит код, который позволяет это сделать. Давайте я приведу его основной файл:
+<h1>Step 1: write an image to the disk</h1>
+I don't want to bother with window managers, mouse/keyboard processing and stuff like that. The result of our program will be a simple picture saved on disk. So, the first thing we need to be able to do is to save the picture to disk. <a href="https://github.com/ssloy/tinyraytracer/tree/bd36c9857305b3cbd06f5b768bb48a92df9ae68b">Here</a> you can find the code that allows us to do this. Let me list the main file:
 
 ```c++
 #include <limits>
