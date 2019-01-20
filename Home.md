@@ -3,15 +3,12 @@ This is another chapter from my <a href="https://github.com/ssloy/tinyrenderer">
 
 Подобных проектов в интернете уже море, но практически все они показывают законченные программы, в которых разобраться крайне непросто. Вот, например, очень известная <a href="https://www.taylorpetrick.com/blog/post/business-rt">программа рендеринга, влезающая на визитку</a>. Очень впечатляющий результат, однако разобраться в этом коде очень непросто. Моей целью является не показать как я могу, а детально рассказать, как подобное воспроизвести. Более того, мне кажется, что конкретно эта лекция полезна даже не столь как учебный материал по комьпютерной графике, но скорее как пособие по программированию. Я последовательно покажу, как прийти к конечному результату, начиная с самого нуля: как разложить сложную задачу на элементарно решаемые этапы. 
 
-There are plenty of raytracing articles on the web, the problem is that almost all of them show finished software that can be extremely difficult to understand. Take, for example, the very famous <a href="https://www.taylorpetrick.com/blog/post/business-rt">businness card ray tracer</a>. It's a very impressive program, but it's very difficult to understand how this works. My goal is not to show you that, but rather to tell you in detail how to reproduce it. Moreover, it seems to me that this particular lecture is useful even not so much as a teaching material on computer graphics but rather as a programming manual. I will consistently show you how to come to the end result, starting from scratch: how to decompose a complex task into elementary stages that can be solved. 
+There are plenty of raytracing articles on the web; however the problem is that almost all of them show finished software that can be quite difficult to understand. Take, for example, the very famous <a href="https://www.taylorpetrick.com/blog/post/business-rt">businness card ray tracer</a> challenge. It produces very impressive programs, but it's very difficult to understand how this works. Rather than showing that I can do renders, I want to tell you in detail how you can do it by yourself. 
 
+<i>Note: It makes no sense just to look at my code, nor just to read this article with a cup of tea in hand. This article is designed for you to take up the keyboard and implement your own rendering engine. It will surely be better than mine. At the very least change the programming language!</i>
 
-<i>Внимание: просто рассматривать мой код, равно как и просто читать эту статью с чашкой чая в руке, смысла не имеет. Эта статья рассчитана на то, что вы возьмётесь за клавиатуру и напишете ваш собственный движок. Он наверняка будет лучше моего. Ну или просто смените язык программирования!</i>
-
-Итак, сегодня я покажу, как отрисовывать подобные картинки:
+So, the goal for today is to learn how to render such images:
 <img src="https://raw.githubusercontent.com/ssloy/tinyraytracer/homework_assignment/out-envmap-duck.jpg"/>
-
-<habracut/>
 
 <h1>Step 1: write an image to the disk</h1>
 I don't want to bother with window managers, mouse/keyboard processing and stuff like that. The result of our program will be a simple picture saved on disk. So, the first thing we need to be able to do is to save the picture to disk. <a href="https://github.com/ssloy/tinyraytracer/tree/bd36c9857305b3cbd06f5b768bb48a92df9ae68b">Here</a> you can find the code that allows us to do this. Let me list the main file:
