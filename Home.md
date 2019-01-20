@@ -1,4 +1,4 @@
-# 256 lines of C++ code: implementing a ray tracing algorithm
+# Understandable RayTracing in 256 lines of bare C++
 This is another chapter from my <a href="https://github.com/ssloy/tinyrenderer/wiki">brief course of lectures on computer graphics</a>. This time we are talking about the ray tracing. As usual, I try to avoid third-party libraries, as I believe that it makes students check what's happenning under the hood.
 
 There are plenty of raytracing articles on the web; however the problem is that almost all of them show finished software that can be quite difficult to understand. Take, for example, the very famous <a href="https://www.taylorpetrick.com/blog/post/business-rt">businness card ray tracer</a> challenge. It produces very impressive programs, but it's very difficult to understand how this works. Rather than showing that I can do renders, I want to tell you in detail how you can do it by yourself. 
