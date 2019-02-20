@@ -24,7 +24,7 @@ Let’s assume the angle doesn’t change and it’s the `(0,0,-1)` vector. Let�
 
 <img src="https://raw.githubusercontent.com/ssloy/tinyraytracer/master/trace.png"/>
 
-And what do we now? Cheat :)
+And what do we do now? Let us cheat :)
 
 We can render slightly wider images than we need and then just cut out the extra parts:
 
