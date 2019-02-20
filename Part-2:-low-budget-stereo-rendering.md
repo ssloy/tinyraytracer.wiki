@@ -151,13 +151,13 @@ int main() {
 
 How to store this set of constraints? The simplest way is the <a href="https://en.wikipedia.org/wiki/Disjoint-set_data_structure">union-find data structure</a>. I won’t go into detail, just go to Wikipedia, it’s literally three lines of code. The main point is that for each cluster there’s a certain “root” pixel responsible for the cluster. The root pixel keeps its initial color, and all other pixels in the cluster are to be updated:
 
-<source lang="cpp">
+```c++
         for (size_t i=0; i<width; i++) { // resolve the constraints
             size_t root = uf_find(same, i);
             for (size_t c=0; c<3; c++)
                 framebuffer[(i+j*width)*3+c] = framebuffer[(root+j*width)*3+c];
         }
-</source>
+```
 
 <a href="https://gitpod.io/#https://github.com/ssloy/tinyraytracer/tree/autostereogram"><img src="https://gitpod.io/button/open-in-gitpod.svg" alt ="Open in Gitpod" /></a>
 
