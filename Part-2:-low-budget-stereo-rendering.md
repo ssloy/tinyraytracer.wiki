@@ -91,7 +91,7 @@ The starting point for rendering autostereograms is the depth map (since we aban
 
 The closer and further planes set our depth: the farthest point in my map has the depth of 0, while the closest one has the depth of 1.
 
-<h3>The core principles</h3>
+### The core principles
 Let’s say our eyes are at `d` distance from the screen. We put our (imaginary) far plane (`z=0`) at the same distance “behind” the screen. We choose the μ variable, which determines the location of the near plane (`z=1`), that will be at `μd` distance from the far plane. For my code I chose `μ=⅓`. Overall, our entire “world” lives at distance from `d-μd` to `d` behind the screen. Let’s say we know the distance between the eyes (in pixels, I chose 400 pixels):
 
 <img src="https://raw.githubusercontent.com/ssloy/tinyraytracer/autostereogram/doc/stereogram-parallax.png"/>
