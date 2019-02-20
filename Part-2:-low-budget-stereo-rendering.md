@@ -110,7 +110,7 @@ Note that the colors are mostly random, apart from the red channel where I put r
 <h3>Autostereogram rendering</h3>
 Actually, the the full code that draws the autostereogram looks like this:
 
-<source lang="cpp">
+```c++
 int parallax(const float z) {
     const float eye_separation = 400.; // interpupillary distance in pixels
     const float mu = .33;              // if the far plane is a distance D behind the screen, then the near plane is a distance mu*D in front of the far plane
@@ -145,7 +145,7 @@ int main() {
         }
     }
 [...]
-</source>
+```
 
 <a href="https://github.com/ssloy/tinyraytracer/commit/7a2599f76ec944059663aacb965255c9c8e34217">Here’s the commit</a>, the int parallax(const float z) function gives us distance between pixels of the same color for the current depth value. We render the stereogram line by line, since lines are independent from each other (we don’t have vertical parallax). The main loop simply iterates through each line; each time it starts with an unlimited set of pixels, and then for each pixel it adds one equality constraint. At the end, it gives us a certain number of clusters of same colored pixels. For example, pixels with indexes left and right should end up identical.
 
