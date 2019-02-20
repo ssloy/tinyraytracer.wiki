@@ -20,7 +20,7 @@ Let’s imagine that our monitor is a window to the virtual world :)
 
 Our task is to draw two images of what we see through that “window”, one for each eye. On the picture above it the red-blue “sandwich”. Let’s forget for now how to deliver these images to our brain, at this stage we just need to save two separate files. In particular, I want to know how to get these images using <a href="https://github.com/ssloy/tinyraytracer/wiki">my tiny raytracer</a>.
 
-Let’s assume the angle doesn’t change and it’s the (0,0,-1) vector. Let’s assume we can move the camera to the area between the eyes, but then what? One little detail: the <a href="https://en.wikipedia.org/wiki/Viewing_frustum">view frustum</a> through our “window” is asymmetric. But our ray tracer can only render a symmetric frustum:
+Let’s assume the angle doesn’t change and it’s the `(0,0,-1)` vector. Let’s assume we can move the camera to the area between the eyes, but then what? One little detail: the <a href="https://en.wikipedia.org/wiki/Viewing_frustum">view frustum</a> through our “window” is asymmetric. But our ray tracer can only render a symmetric frustum:
 
 <img src="https://raw.githubusercontent.com/ssloy/tinyraytracer/master/trace.png"/>
 
@@ -51,7 +51,7 @@ When you open this link, gitpod creates a virtual machine for you, launches VS C
 
 
 <h1>Stereoscope</h1>
-With smartphones becoming mainstream we remembered about the 19th-century invention called the stereoscope. A couple of years ago Google suggested to use two lenses (that, unfortunately, is difficult to create at home, you need to buy it), a bit of cardboard (available anywhere) and a smartphone (in your pocket) to create rather believable VR glasses.
+With smartphones becoming mainstream we remembered about the 19th century invention called the stereoscope. A couple of years ago Google suggested to use two lenses (that, unfortunately, is difficult to create at home, you need to buy it), a bit of cardboard (available anywhere) and a smartphone (in your pocket) to create rather believable VR glasses.
 
 <img src="https://www.7reasons.net/wp-content/uploads/2017/09/Virtual-Reality-Glasses-1.jpg"/>
 
@@ -92,11 +92,11 @@ The starting point for rendering autostereograms is the depth map (since we aban
 The closer and further planes set our depth: the farthest point in my map has the depth of 0, while the closest one has the depth of 1.
 
 <h3>The core principles</h3>
-Let’s say our eyes are at d distance from the screen. We put our (imaginary) far plane (z=0) at the same distance “behind” the screen. We choose the μ variable, which determines the location of the near plane (z=1), that will be at μd distance from the far plane. For my code I chose μ=⅓. Overall, our entire “world” lives at distance from d-μd to d behind the screen. Let’s say we know the distance between the eyes (in pixels, I chose 400 pixels):
+Let’s say our eyes are at `d` distance from the screen. We put our (imaginary) far plane (`z=0`) at the same distance “behind” the screen. We choose the μ variable, which determines the location of the near plane (`z=1`), that will be at `μd` distance from the far plane. For my code I chose `μ=⅓`. Overall, our entire “world” lives at distance from `d-μd` to `d` behind the screen. Let’s say we know the distance between the eyes (in pixels, I chose 400 pixels):
 
 <img src="https://raw.githubusercontent.com/ssloy/tinyraytracer/autostereogram/doc/stereogram-parallax.png"/>
 
-If we look at the red dot, then two pixels marked in green should have the same color in the stereogram. How to calculate the distance between them? Easy. If the current projected dot has the depth of z, then  the parallax divided by the distance between eyes equals the fraction between corresponding depths: p/e = (d-dμz)/(2d-dμz). By the way, notice that d is simplified out and does not appear anywhere else! Then p/e = (1-μz)/(2-μz), meaning the parallax equals p=e*(1-μz)/(2-μz) pixels.
+If we look at the red dot, then two pixels marked in green should have the same color in the stereogram. How to calculate the distance between them? Easy. If the current projected dot has the depth of `z`, then  the parallax divided by the distance between eyes equals the fraction between corresponding depths: `p/e = (d-dμz)/(2d-dμz)`. By the way, notice that `d` is simplified out and does not appear anywhere else! Then `p/e = (1-μz)/(2-μz)`, meaning the parallax equals `p=e*(1-μz)/(2-μz)` pixels.
 
 The main idea behind autostereogram is: we go through the entire depth map, for each depth value we determine which pixels will have the same color and put it down into our system of constraints. Then we start from the random image and try to satisfy all the constraints we have set previously.
 
@@ -105,7 +105,7 @@ Here we prepare the image that will later be constrained by parallax constraints
 
 <img src="https://raw.githubusercontent.com/ssloy/tinyraytracer/6842f67bb7745a07fd46629a6119b0842f36572e/doc/randomish.jpg"/>
 
-Note that the colors are mostly random, apart from the red channel where I put rand()*sin to create a periodic pattern. The stripes are 200 pixels apart, which is (given μ=1/3 и e=400) the maximum parallax value in our world (the far plane). The pattern is not technically necessary, but it'll help to focus the eyes.
+Note that the colors are mostly random, apart from the red channel where I put `rand()*sin` to create a periodic pattern. The stripes are 200 pixels apart, which is (given `μ=1/3` and `e=400`) the maximum parallax value in our world (the far plane). The pattern is not technically necessary, but it'll help to focus the eyes.
 
 <h3>Autostereogram rendering</h3>
 Actually, the the full code that draws the autostereogram looks like this:
@@ -147,7 +147,7 @@ int main() {
 [...]
 ```
 
-<a href="https://github.com/ssloy/tinyraytracer/commit/7a2599f76ec944059663aacb965255c9c8e34217">Here’s the commit</a>, the int parallax(const float z) function gives us distance between pixels of the same color for the current depth value. We render the stereogram line by line, since lines are independent from each other (we don’t have vertical parallax). The main loop simply iterates through each line; each time it starts with an unlimited set of pixels, and then for each pixel it adds one equality constraint. At the end, it gives us a certain number of clusters of same colored pixels. For example, pixels with indexes left and right should end up identical.
+<a href="https://github.com/ssloy/tinyraytracer/commit/7a2599f76ec944059663aacb965255c9c8e34217">Here’s the commit</a>, the `int parallax(const float z)` function gives us distance between pixels of the same color for the current depth value. We render the stereogram line by line, since lines are independent from each other (we don’t have vertical parallax). The main loop simply iterates through each line; each time it starts with an unlimited set of pixels, and then for each pixel it adds one equality constraint. At the end, it gives us a certain number of clusters of same colored pixels. For example, pixels with indexes left and right should end up identical.
 
 How to store this set of constraints? The simplest way is the <a href="https://en.wikipedia.org/wiki/Disjoint-set_data_structure">union-find data structure</a>. I won’t go into detail, just go to Wikipedia, it’s literally three lines of code. The main point is that for each cluster there’s a certain “root” pixel responsible for the cluster. The root pixel keeps its initial color, and all other pixels in the cluster are to be updated:
 
