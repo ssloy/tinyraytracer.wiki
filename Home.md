@@ -51,6 +51,8 @@ Only render() is called in the main function and nothing else. What is inside th
 
 I save the image in the <a href="https://en.wikipedia.org/wiki/Netpbm_format">ppm format</a>. It is the easiest way to save images, though not always the most convenient way to view them further. If you want to save in other formats, I recommend that you link a third-party library, such as <a href="https://github.com/nothings/stb">stb</a>. This is a great library: you just need to include one header file stb_image_write.h in the project, and it will allow you to save images in most popular formats.
 
+<b>Warning:</b> my code is full of bugs, I fix them in the upstream, but older commits are affected. Check <a href="https://github.com/ssloy/tinyraycaster/issues/9">this issue</a>.
+
 So, the goal of this step is to make sure that we can a) create an image in memory + assign different colors and b) save the result to disk. Then you can view it in a third-party software. Here is the result:
 
 <img src="https://raw.githubusercontent.com/ssloy/tinyraytracer/bd36c9857305b3cbd06f5b768bb48a92df9ae68b/out.jpg"/>
