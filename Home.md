@@ -2,7 +2,7 @@
 
 If you are interested by this project, you might want to [check my other tiny* repositories](https://github.com/ssloy), they were fun for me to make, I hope it will be fun for you to read (clickable):
 
-[![tinyraytracer](https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/tinyraytracer.jpg)](https://github.com/ssloy/tinyraytracer/wiki/Part-1:-understandable-raytracing)
+[![tinyraytracer](https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/tinyraytracer_border.jpg)](https://github.com/ssloy/tinyraytracer/wiki/Part-1:-understandable-raytracing)
 [![tinyraycaster](https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/tinyraycaster.jpg)](https://github.com/ssloy/tinyraycaster/wiki)
 
 [![tinyrenderer](https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/tinyrenderer.jpg)](https://github.com/ssloy/tinyrenderer/wiki)
