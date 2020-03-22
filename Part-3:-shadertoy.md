@@ -1,4 +1,4 @@
-# [under construction] My mothertongue draft; it will be translated to english in few days tops.
+# [under construction] My mother tongue draft; it will be translated to english in few days tops.
 
 
 Объявляю пятиминутку без разговоров о некомпьютерных вирусах на IT-сайте! А ведь без шуток. Если вы говорите по-французски или живёте во Франции, то вы можете участвовать в конкурсе, который я организую в нашем НИИ в рамках конференции [jFIG2020](https://jfig2020.sciencesconf.org/resource/page/id/1) (французские дни компьютерной графики). Но даже если вы не можете участвовать, читайте про рейтрейсинг на пальцах. Моя основная задача - нести свет культуры компьютерной графики в ширнармассы!
