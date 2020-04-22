@@ -21,6 +21,7 @@ So far I have told a lot about the general principles of computer graphics, but 
 ```
 
 <hr/>
+
 # Step 1: fill the image with a color gradient
 Let us see how to do it on a GPU. The task is to fill an image with a color gradient, the idea is to be sure that we can control the output on the screen. Here is the result:
 
