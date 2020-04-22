@@ -37,25 +37,24 @@ void mainImage( out vec4 fragColor, in vec2 fragCoord ) {
 }
 ```
 
-Основная разница с предыдущим кодом в том, что тут нет двойного цикла по всем пикселям картинки, это за нас делает сама графическая карта. Функция `mainImage` вызывается для каждого пикселя картинки, она на вход получает координаты пикселя `fragCoord` и на выход должна дать его цвет `fragColor`. Просто, правда? Посмотрите, каких эффектов могут добиться монстры:
+The main difference with the CPU code is that there is no double loop over all pixels of the picture, this is what the GPU does for us. The `mainImage` function is called for each pixel of the picture, it gets the coordinates of the `fragCoord` pixel at the input and the function must return its color `fragColor`. It's simple, isn't it? Check what experts can do with this approach:
 
 <video>https://youtu.be/__G43hELHL0</video>
 
 <video>https://youtu.be/z_xM_jD08OM</video>
 
-На такие высоты я, конечно, не целюсь, моя задача научить основам (здорово я вывернулся, да? типа, я бы мог, да вот только недосуг!). Вышеприведённый код - это [фрагментный шейдер](https://www.khronos.org/opengl/wiki/Fragment_Shader). Разумеется, существуют и другие типы шейдеров, но это не входит в тему сегодняшнего разговора. 
-
+This code is called a [fragment shader](https://www.khronos.org/opengl/wiki/Fragment_Shader). 
 
 <hr/>
 
-# Этап второй: рисуем название конференции
-Теперь я хочу поверх всего написать название конференции, должно выглядеть вот так:
+# Step 2: draw the conference title
+Now I want to write the conference title on top of the image, it should look like this:
 
 ![](https://raw.githubusercontent.com/ssloy/tinyraytracer/shadertoy/doc/step2.png)
 
-Посмотреть и запустить код этого этапа можно непосредственно на [shadertoy](https://www.shadertoy.com/view/WdXcDN).
+The source code is available at [shadertoy](https://www.shadertoy.com/view/WdXcDN).
 
-Как это работает? Очень просто! Представьте себе, что у нас есть двумерный массив булевских значений `bool jfig[32][18]`. Разобьём нашу картинку на сетку 32x18 квадратиков, и осветлим те, что соотвутствуют значению `true` в массиве `jfig`:
+The main idea is simple. Imagine that we have a 2d array of boolean values `bool jfig[32][18]`. Let us split our image into a grid of 32x18 squares, and lighten those corresponding to `true` valies in the array `jfig`:
 ```cpp
 void mainImage( out vec4 fragColor, in vec2 fragCoord ) {
     vec2 uv = fragCoord/iResolution.xy;
@@ -69,7 +68,7 @@ void mainImage( out vec4 fragColor, in vec2 fragCoord ) {
     fragColor = vec4(col, 1.);
 }
 ```
-Разумеется, хранить напрямую 32*18 массив булевских значений я не хочу, т.к. `bool` в языке glsl занимает.... 32 бита! Поэтому я храню бинарную картинку в битовом поле `jfig_bitfield` и функция `bool jfig(in uint x, in uint y)` выковыривает нужный бит путём нехитрых манипуляций с битовым полем:
+Of course, I do not want to store 32*18 booleans, because `bool` in GLSL takes.... 32 bits! Therefore I store this binary image in a bitfield `jfig_bitfield` and the wrapper `bool jfig(in uint x, in uint y)` extracts the bit we want:
 
 ```cpp
 #define JFIGW 32u
