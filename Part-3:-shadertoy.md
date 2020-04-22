@@ -1,39 +1,16 @@
 # [under construction] My mother tongue draft; it will be translated to english in few days tops.
 
-
-Объявляю пятиминутку без разговоров о некомпьютерных вирусах на IT-сайте! А ведь без шуток. Если вы говорите по-французски или живёте во Франции, то вы можете участвовать в конкурсе, который я организую в нашем НИИ в рамках конференции [jFIG2020](https://jfig2020.sciencesconf.org/resource/page/id/1) (французские дни компьютерной графики). Но даже если вы не можете участвовать, читайте про рейтрейсинг на пальцах. Моя основная задача - нести свет культуры компьютерной графики в ширнармассы!
-
-Итак, как сделан  [этот шейдер](https://www.shadertoy.com/view/wsXyD8)?
+Now let us program a real GPU. [Here is an example](https://www.shadertoy.com/view/wsXyD8), how is it made?
 
 ![](https://raw.githubusercontent.com/ssloy/tinyraytracer/shadertoy/doc/step9.gif)
 
-<cut />
-Если вдруг вы его не узнали, то это воксель-арт версия [стэнфордского кролика](https://en.wikipedia.org/wiki/Stanford_bunny):
 
-<img width="320" src="https://raw.githubusercontent.com/ssloy/tinyraytracer/shadertoy/doc/bunny.jpg"/>
-
-<br/>
-
-Год назад я уже написал пару статей о том, насколько просто рисовать всякие картинки:
-<ul>
-<li><a href="https://habr.com/ru/post/436790/">трассировщик лучей за 256 строчек голого C++<br/>
-<img width="320" src="https://hsto.org/getpro/habr/post_images/064/50f/65d/06450f65da7c0503838bc008dcaba6a3.jpg"/></a>
-</li>
-<li><a href="https://habr.com/ru/post/437714/">мультяшный взрыв за 180 строчек голого C++<br/>
-<img width="320" src="https://hsto.org/getpro/habr/post_images/052/265/365/052265365c5c2a1da16850f7e0cb6eb1.jpg"/></a>
-</li>
-</ul>
-
-<hr/>
-
-# Общий принцип
-До сих пор я много рассказывал об общих принципах компьютерной графики, но практически всегда показывал примеры на голом цпп. На сей раз будем греть планету не при помощи центрального процессора, но графической карты! Кстати, я не шучу, это мой первый шейдер на shadertoy, так что не стесняйтесь меня поправлять.
-
-Итак, общий принцип рейтрейсинга крайне примитивен. Мы берём камеру, перед ней определяем сетку пикселей (наш экран), через каждый пиксель испускаем луч, и смотрим, где именно он пересекается с нашей сценой, что даёт нам цвет текущего пикселя. Вот иллюстрация:
+# General principles
+So far I have told a lot about the general principles of computer graphics, but all the examples were made in bare C++. This time we will try GLSL. The general principle of raytracing is extremely simple. We take a camera, then we define a grid of pixels (our screen) in front of the camer, we emit a ray through each pixel, and we see where exactly it intersects with our scene. Here's an illustration:
 
 ![](https://camo.githubusercontent.com/ccc20911601b22524a1cc127ea89dfe2f1c100d9/68747470733a2f2f75706c6f61642e77696b696d656469612e6f72672f77696b6970656469612f636f6d6d6f6e732f382f38332f5261795f74726163655f6469616772616d2e7376673f73616e6974697a653d74727565)
 
-А вот главный кусок [кода рейтрейсинга](https://github.com/ssloy/tinyraytracer/blob/769d9c952aa39037d331089c6e4fe14c8bb1a0bb/tinyraytracer.cpp#L122): мы просто проходимся по всем пикселям и в итоговый фреймбуфер пишем получившийся цвет. Обратите внимание на `#pragma omp parallel for`! Вычисления для всех пикселей абсолютно независимы друг от друга.
+[And here is the main part of the raytracing](https://github.com/ssloy/tinyraytracer/blob/769d9c952aa39037d331089c6e4fe14c8bb1a0bb/tinyraytracer.cpp#L122): we simply loop through all the pixels and write the color into the framebuffer. Please note the `#pragma omp parallel for`! All the computations are independent one from another.
 ```cpp
     vec3 origin = [...];
     #pragma omp parallel for
@@ -46,12 +23,12 @@
 ```
 
 <hr/>
-# Этап первый: заливаем картинку градиентом
-Давайте попробуем то же самое сделать на графической карте. Моя задача на данный момент суметь залить картинку градиентом, чисто для того, чтобы убедиться, что я могу контролировать вывод на экран. Вот что должно получиться:
+# Step 1: fill the image with a color gradient
+Let us see how to do it on a GPU. The task is to fill an image with a color gradient, the idea is to be sure that we can control the output on the screen. Here is the result:
 
 ![](https://raw.githubusercontent.com/ssloy/tinyraytracer/shadertoy/doc/step1.png)
 
-А вот так выглядит код, который позволяет добиться нужного нам эффекта. Посмотреть и запустить код этого этапа можно [по этой ссылке](https://www.shadertoy.com/view/3dXcDN). 
+And here is the complete code that displays this image. You can see and execute this code [here](https://www.shadertoy.com/view/3dXcDN). 
 ```cpp
 void mainImage( out vec4 fragColor, in vec2 fragCoord ) {
     vec2 uv = fragCoord/iResolution.xy;
