@@ -10,7 +10,7 @@ So far I have told a lot about the general principles of computer graphics, but 
 
 ![](https://camo.githubusercontent.com/ccc20911601b22524a1cc127ea89dfe2f1c100d9/68747470733a2f2f75706c6f61642e77696b696d656469612e6f72672f77696b6970656469612f636f6d6d6f6e732f382f38332f5261795f74726163655f6469616772616d2e7376673f73616e6974697a653d74727565)
 
-[And here is the main part of the raytracing](https://github.com/ssloy/tinyraytracer/blob/769d9c952aa39037d331089c6e4fe14c8bb1a0bb/tinyraytracer.cpp#L122): we simply loop through all the pixels and write the color into the framebuffer. Please note the `#pragma omp parallel for`! All the computations are independent one from another.
+[And here is the main part of the raytracing](https://github.com/ssloy/tinyraytracer/blob/769d9c952aa39037d331089c6e4fe14c8bb1a0bb/tinyraytracer.cpp#L122) done on a CPU: we simply loop through all the pixels and write the color into the framebuffer. Please note the `#pragma omp parallel for`! All the computations are independent one from another.
 ```cpp
     vec3 origin = [...];
     #pragma omp parallel for
