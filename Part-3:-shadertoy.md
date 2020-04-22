@@ -83,14 +83,14 @@ bool jfig(in uint x, in uint y) {
 
 <hr/>
 
-# Этап третий, самый важный: добавляем фон
-В итоге у нас должна получиться вот такая картинка:
+# Step 3, the most difficult: add a background
+At this step we should obtain this image:
 
 ![](https://raw.githubusercontent.com/ssloy/tinyraytracer/shadertoy/doc/step3.png)
 
-Посмотреть и запустить код этого этапа можно непосредственно на [shadertoy](https://www.shadertoy.com/view/3dfcDN). Этот этап я назвал самым важным, поскольку именно здесь мы проделаем основную работу по рейтрейсингу. Ведь фоновая картинка у нас не просто плоская, а самая настоящая [кубическая текстура](https://en.wikipedia.org/wiki/Cube_mapping).
+You can see and execute the source code at [shadertoy](https://www.shadertoy.com/view/3dfcDN). This step is crucial, because the main raytracing job is done here. The background image we use is not a flat one, but a  [cube mapping texture](https://en.wikipedia.org/wiki/Cube_mapping).
 
-Вот так выглядит наш код:
+Here is the source code:
 ```cpp
 struct Ray {
     vec3 origin;
@@ -113,19 +113,17 @@ void mainImage( out vec4 fragColor, in vec2 fragCoord ) {
     fragColor = vec4(col, 1.);
 }
 ```
-Самое сложное в этом коде - это первые пять строчек после объявления функции `mainImage`. Что там происходит? Давайте разбираться. Предположим, камера у меня находится в начале координат, и при этом направлена вдоль оси -z. Давайте я это проиллюстрирую вот такой картинкой, она показывает камеру сверху, ось y торчит прямо из монитора:
+The most difficult part in this code is the first 5 lines after the declaration of the function `mainImage`. What is happening there? Let us suppose that the camera is placed in the origin and is directed along the -z axis. Here is an illustration, it shows the camera from the top, the y axis points towards you out of the screen:
 
 ![](https://raw.githubusercontent.com/ssloy/tinyraytracer/master/trace.png)
 
-Экран у меня лежит на плоскости с уравнением z=-1. Угол обзора (константа) задаёт сектор, который будет будет виден на экране. На этой картинке у меня экран шириной 16 пикселей, как мы можем посчитать его длину в мировых координатах? Очень просто. Давайте рассмотрим треугольник, образованный красной, серой и пунктирной серой линиями. Легко видеть, что `tan(fov/2) = (screen width) * 0.5 / (screen - camera distance)`. Мы поместили экран на расстоянии одного метра от камеры, таким образом, `(screen width) = 2 * tan (fov/2)`.
+The virtual screen lies at the plane with equation z=-1. The field of view (constant) defines a sector that will be visible on our rendering. In this illustration my screen is 16 pixels wide, let us calculate its length in world units. Let us consider the triangle dfined by the red, gray and dashed grey lines. It is easy to see that  `tan(fov/2) = (screen width) * 0.5 / (screen - camera distance)`. We have put the screen at 1 meter distance from the camera, therefore `(screen width) = 2 * tan (fov/2)`.
 
-А теперь давайте представим, что мы хотим пропустить луч из камеры через 12й пиксель на экране, то есть, мы хотим посчитать синий вектор. Как это сделать? Каково расстояние от левого угла экрана до конца вектора? Начнём с того, что это 12+0.5 пикселей. Мы знаем, что 16 пикселей экрана соответствуют `2*tan(fov/2)` метрам. Таким образом, кончик вектора находится на `(12+0.5)/16 * 2*tan(fov/2)` метров от левого края экрана, ну или на расстоянии `(12+0.5) * 2/16 * tan(fov/2) - tan(fov/2)` от пересечения экрана с осью -z. Добавьте в это рассуждение соотношение сторон экрана и вы получите строго пять самых сложных строчек моего кода.
-
-В отличие от иллюстрации, у меня в коде камера находится в точке (0,0,1), а экран на плоскости z=0, но это абсолютно не меняет вычислений.
+Now let us imagine that we want to emit a ray trough the 12th pixel of the screen, i.e. we want to calculate the coordinates of the blue vector. What is the distance from the left side of the screen to the tip of the vector? First of all, it is 12+0.5 pixels. We know that 16 pixels of the screen correspond to `2*tan(fov/2)` meters. So, the tip of the blue vector is situated `(12+0.5)/16 * 2*tan(fov/2)` meters from the left side of the screen, or  `(12+0.5) * 2/16 * tan(fov/2) - tan(fov/2)` meters from the intersection of the screen with the axis -z. Add to this computation the screen aspect ratio and you will get the above five lines of code. Well, in the code the camera is situated at the point (0,0,1) and the screen lies in the plane z=0, but it does not change our computations.
 
 <hr/>
 
-# Этап четвёртый: пускаем камеру по кругу
+# Step 4: let the camera fly
 
 Как и прежде, посмотреть и запустить код этого этапа можно непосредственно на [shadertoy](https://www.shadertoy.com/view/WdfcDN). Примерно вот такой результат нам нужен:
 
