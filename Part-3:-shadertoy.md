@@ -1,5 +1,3 @@
-# [under construction] My mother tongue draft; it will be translated to english in few days tops.
-
 Now let us program a real GPU. [Here is an example](https://www.shadertoy.com/view/wsXyD8), how is it made?
 
 ![](https://raw.githubusercontent.com/ssloy/tinyraytracer/shadertoy/doc/step9.gif)
@@ -123,14 +121,13 @@ Now let us imagine that we want to emit a ray trough the 12th pixel of the scree
 
 <hr/>
 
-# Step 4: let the camera fly
+# Step 4: let the camera fly around
 
-Как и прежде, посмотреть и запустить код этого этапа можно непосредственно на [shadertoy](https://www.shadertoy.com/view/WdfcDN). Примерно вот такой результат нам нужен:
+As before, you can see and execute the source code [here](https://www.shadertoy.com/view/WdfcDN). I want to obtain this result:
 
 ![](https://raw.githubusercontent.com/ssloy/tinyraytracer/shadertoy/doc/step4.gif)
 
-Раньше наша камера была фиксирована в точке (0,0,1) и смотрела вдоль оси -z, а теперь она ездит по окружности с единичным радиусом и её взгляд прикован к началу координат. Семь новых строчек кода и коррекция двух строчек старого дают всё что нам нужно:
-
+In the previous step our camera was situated in the point (0,0,1) and was directed along the axis -z, and now I want it to fly in circles, looking to the origin. Seven lines of code give the desired effect:
 ```cpp
 vec3 rotateCamera(in vec3 orig, in vec3 dir, in vec3 target) {
     vec3 zAxis = normalize(orig - target);
@@ -151,12 +148,12 @@ void mainImage( out vec4 fragColor, in vec2 fragCoord ) {
 
 <hr/>
 
-# Этап пятый: рисуем квадратик
-Теперь давайте нарисуем квадратик с длиной ребра полметра, живущий на плоскости z=0:
+# Step 5: render a square
+Let us draw a square with 0.5 meters edge living in the plane z=0:
 
 ![](https://raw.githubusercontent.com/ssloy/tinyraytracer/shadertoy/doc/step5.gif)
 
-Для этого нам достаточно добавить совсем немного кода в функцию `cast_ray()`:
+To achieve this, it suffices to add few lines into the function `cast_ray()`:
 ```cpp
 vec3 cast_ray(in Ray ray) {
     if (abs(ray.dir.z)>1e-5) {
@@ -171,18 +168,18 @@ vec3 cast_ray(in Ray ray) {
    return texture(iChannel0, ray.dir).xyz;
 }
 ```
-Посмотреть и запустить код этого этапа можно непосредственно на [shadertoy](https://www.shadertoy.com/view/tsfyW4).
+Check the source code at [shadertoy](https://www.shadertoy.com/view/tsfyW4).
 
-Как это работает? Для начала нам нужно найти точку пересечения луча и плоскости, в которой живёт квадратик (z=0). Я проверяю, не параллелен ли луч плоскости `if (abs(ray.dir.z)>1e-5)`. Уравнение луча выглядит следующим образом: `vec3 point = ray.origin + dist*ray.dir`, где dist - это расстояние от текущей точки луча до начала, правильно? Нам известна координата  z точки пересечения (z=0); тогда расстояние от начала луча до точки пересечения считается как `float dist = (0. - ray.origin.z) / ray.dir.z`. Ну а дальше дело техники, получив точку пересчения point мы проверяем, укладываются ли координаты x и y в квадрат со стороной полметра с центром в начале координат. Вуаля!
+How does it work? We need to find the intersection of a ray and the plane of the square (z=0). First I check if the the ray is parallel to the plane `if (abs(ray.dir.z)>1e-5)`. The equation of the ray can be expressed as `vec3 point = ray.origin + dist*ray.dir`, where dist - is the distance from the origin of the ray to the current point, right? We know the z coordinate of the intersection (z=0); then the distance from the ray origin to the intersection point can be found as `float dist = (0. - ray.origin.z) / ray.dir.z`. The hardest part is done: having computed the intersection point we check whether x and y coordinates are inside a square with .5 meters edge. Voilà!
 
 <hr/>
 
-# Этап шестой: рисуем куб
-Ну раз уж мы умеем нарисовать один квадрат, нам совсем несложно нарисовать шесть квадратов, которые составляют куб! Посмотреть и запустить код этого этапа можно непосредственно на [shadertoy](https://www.shadertoy.com/view/wsfyW4).
+# Step 6: render a cube
+Well, if we know how to draw one square, we could try to draw six! Check the source code [here](https://www.shadertoy.com/view/wsfyW4).
 
 ![](https://raw.githubusercontent.com/ssloy/tinyraytracer/shadertoy/doc/step6.gif)
 
-Вот так выглядит код пересечения произвольного луча с кубом, ориентированным по осям системы координат:
+Here is a function that computes the intersection of an arbitrary ray with a cube aligned with the coordinate axes:
 ```cpp
 struct Box {
     vec3 center;
@@ -211,12 +208,12 @@ bool box_ray_intersect(in Box box, in Ray ray, out vec3 point, out vec3 normal) 
 
 <hr/>
 
-# Этап седьмой: освещение
-А теперь давайте добавим диффузное освещение (flat shading), мы же шейдеры рисуем :)
+# Step 7: shading
+Let us add flat shading to our rendering:
 
 ![](https://raw.githubusercontent.com/ssloy/tinyraytracer/shadertoy/doc/step7.gif)
 
-Посмотреть и запустить код этого этапа можно непосредственно на [shadertoy](https://www.shadertoy.com/view/wdXcW4). Вот так выглядит наша функция шейдинга:
+As before, the source code is available at [shadertoy](https://www.shadertoy.com/view/wdXcW4). Here is our shading routine:
 
 ```cpp
 struct Light {
@@ -242,12 +239,12 @@ vec3 cast_ray(in Ray ray) {
 
 <hr/>
 
-# Этап восьмой: рисуем кролика
-Раз уж мы умеем рисовать один куб, то нарисовать несколько не должно составить труда:
+# Step 8: render a bunny
+Since we know to draw one cube, we can draw several:
 
 ![](https://raw.githubusercontent.com/ssloy/tinyraytracer/shadertoy/doc/step8.gif)
 
-Посмотреть и запустить код этого этапа можно непосредственно на [shadertoy](https://www.shadertoy.com/view/wsXcW4). Ровно как и в случае с логотипом (двумерной картинкой), я определяю кролика как трёхмерный массив булевых значений, упакованный в битовое поле:
+Check the [shadertoy](https://www.shadertoy.com/view/wsXcW4) code. Like with the conference name (2d binary image), I define the bunny as a 3d array of boolean values packed into a bitfield:
 ```cpp
 #define BUNW 6
 #define BUNH 6
@@ -259,11 +256,11 @@ bool bunny(in int cubeID) {
     return 0u != (bunny_bitfield[cubeID/32] & (1u << (cubeID&31)));
 }
 ```
-Если вам не очень наглядны константы типа 0xc30d0418u, то вот так они выглядят в человекочитаемом варианте :)
+If you do not understand the constants like 0xc30d0418u, here how they look in a human-readable format :)
 
 ![](https://raw.githubusercontent.com/ssloy/tinyraytracer/shadertoy/doc/bunny-bitfield.jpg)
 
-Ну а дальше пишем функцию пересечения луча и вокселизированного кролика:
+Here is a function that computes the intersection of an arbitrary ray and the voxelized bunny:
 
 ```cpp
 bool bunny_ray_intersect(in Ray ray, out vec3 point, out vec3 normal) {
@@ -286,27 +283,20 @@ bool bunny_ray_intersect(in Ray ray, out vec3 point, out vec3 normal) {
 	return bunny_dist < 1e3;
 }
 ```
+And if we replace  `box_ray_intersect()` call with `bunny_ray_intersect()` inside the  `cast_ray()` function, we can see the bunny!
 
-И в функции `cast_ray()` заменяем вызов `box_ray_intersect()` на `bunny_ray_intersect()`. Вот и кролик!
-
-
-# Этап девятый: раскрашиваем кролика
-Ну и самая последняя вещь - это раскрасить кубики в разные цвета. Посмотреть и запустить код этого этапа можно непосредственно на [shadertoy](https://www.shadertoy.com/view/wsXyD8).
+# Step 9: coloring the bunny
+The very last thing is to color the cubes. Check [shadertoy](https://www.shadertoy.com/view/wsXyD8) for the source code.
 
 ![](https://raw.githubusercontent.com/ssloy/tinyraytracer/shadertoy/doc/step9.gif)
 
-Тут я велосипед не стал изобретать, и честно стянул чужой код, который для данного целого числа (номер кубика) даёт цвет:
+I did not whant to reinvent the wheel, and copy-pasted someone else's code that gives a color for every integer value (cube id):
 
 [![](https://raw.githubusercontent.com/ssloy/tinyraytracer/shadertoy/doc/palette.png)](https://www.shadertoy.com/view/4lSBW3)
 
 <hr/>
-# Всё, наш шейдер готов!
-Shadertoy.com полон крайне интересных шейдеров, но зачастую понять, как они устроены, могут только эксперты. Если вам интересна эта тема, можете [попробовать разобрать](https://github.com/ssloy/tinykaboom/wiki) мой мультяшный взрыв (кликабельно):
+# That's all, folks!
+Shadertoy.com is full of very interesting shaders, but it can be hard to understand how they are built. If you are interested, you can try to understand how works [tinykaboom!](https://github.com/ssloy/tinykaboom/wiki):
 
 [![](https://raw.githubusercontent.com/ssloy/tinyraytracer/shadertoy/doc/tinykaboom.png)](https://www.shadertoy.com/view/tdXyW4)
 
-Напоминаю, что если вы говорите по-французски или живёте во Франции, то вы можете претендовать на приз (RTX Quadro) в нашем конкурсе [jFIG2020](https://jfig2020.sciencesconf.org/resource/page/id/1). Правила конкурса будут опубликованы в начале недели, но в целом достаточно мне прислать ссылку на ваш шейдер, а так же на как можно более подробное описание того, как он работает.
-
-Если же вы не живёте во Франции и не говорите по-французски, то хоть на физический приз вы претендовать и не сможете, но вы можете участвовать во всей этой движухе на внеконкурсной основе, нашу нематериальную благодарность и всемирную славу обеспечим :)
-
-Да и вообще пофиг призы, самое главное расцвечивать пиксели!
